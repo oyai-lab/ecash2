@@ -1,0 +1,17 @@
+[package]
+name = "sigbatch"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+ed25519-zebra = "=5.0.1"
+curve25519-dalek = { version = "=5.1.0", features = ["digest"] }
+rand_core = "0.10"
+getrandom = "0.3"
+
+[profile.release]
+lto = true
+codegen-units = 1
